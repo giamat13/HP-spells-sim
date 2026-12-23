@@ -1,0 +1,7 @@
+{
+  "name": "hp-spells-sim",
+  "compatibility_date": "2026-12-23",
+  // The site is the repo root; .assetsignore lists what must not be published.
+  "assets": { "directory": "./" },
+  "routes": [{ "pattern": "old.hpspells.giamat13.com", "custom_domain": true }]
+}

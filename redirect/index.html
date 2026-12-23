@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harry Potter — Spellbook has moved</title>
+<link rel="canonical" href="https://old.hpspells.giamat13.com/">
+<script>
+(function () {
+  var hash = location.hash;
+  // giamat13.github.io is shared by many projects: hand over only this app's keys.
+  var KEYS = ['hp_fav', 'hp_casts', 'hp_last', 'hp_counts', 'hp_brightness',
+    'hp_zombieAttack', 'hp_mute', 'hp-dev', 'hp-voice-training'];
+  try {
+    var data = {};
+    KEYS.forEach(function (k) {
+      var v = localStorage.getItem(k);
+      if (v !== null) data[k] = v;
+    });
+    if (!hash && Object.keys(data).length) hash = '#migrate=' + encodeURIComponent(JSON.stringify(data));
+  } catch (e) {}
+  location.replace('https://old.hpspells.giamat13.com/' +
+    location.pathname.replace(/^\/HP-spells-sim\/?/i, '') + location.search + hash);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://old.hpspells.giamat13.com/"></noscript>
+</head>
+<body>
+<p>The Spellbook has moved to <a href="https://old.hpspells.giamat13.com/">old.hpspells.giamat13.com</a>.</p>
+</body>
+</html>
